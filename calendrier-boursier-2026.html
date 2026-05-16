@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="cyber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendrier Boursier Mondial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== CYBER (default) ===== */
+  [data-theme="cyber"] {
+    --bg-primary: #0a0e17; --bg-secondary: #111827; --bg-card: #151d2e; --bg-hover: #1c2640;
+    --accent: #00e5ff; --accent-dim: #0097a7; --accent-green: #22c55e; --accent-red: #ef4444;
+    --text-primary: #e0f7fa; --text-secondary: #80cbc4; --text-dim: #37474f;
+    --border: #1a2940; --border-light: #264060; --glow: rgba(0,229,255,0.06);
+    --h-us-bg: rgba(0,176,255,0.2); --h-us: #00b0ff;
+    --h-eu-bg: rgba(130,177,255,0.2); --h-eu: #82b1ff;
+    --h-asia-bg: rgba(255,171,64,0.2); --h-asia: #ffab40;
+    --h-multi-bg: rgba(0,229,255,0.15); --h-multi: #00e5ff;
+    --h-us-h: rgba(0,176,255,0.45); --h-eu-h: rgba(130,177,255,0.45); --h-asia-h: rgba(255,171,64,0.45); --h-multi-h: rgba(0,229,255,0.4);
+    --t-us-bg: rgba(0,176,255,0.2); --t-us: #40c4ff; --t-eu-bg: rgba(130,177,255,0.2); --t-eu: #b2c8ff; --t-asia-bg: rgba(255,171,64,0.2); --t-asia: #ffcc80;
+    --fh: 'DM Serif Display', serif; --fb: 'DM Sans', sans-serif; --fm: 'JetBrains Mono', monospace;
+    --today: #00e5ff; --grain: 0.03;
+  }
+  /* ===== PAPER ===== */
+  [data-theme="paper"] {
+    --bg-primary: #faf5ee; --bg-secondary: #f0e8da; --bg-card: #fff9f0; --bg-hover: #efe6d5;
+    --accent: #c0392b; --accent-dim: #96281b; --accent-green: #27ae60; --accent-red: #e74c3c;
+    --text-primary: #2c1810; --text-secondary: #6b5344; --text-dim: #b8a898;
+    --border: #ddd0c0; --border-light: #c8b8a4; --glow: rgba(192,57,43,0.04);
+    --h-us-bg: rgba(41,98,255,0.12); --h-us: #2962ff;
+    --h-eu-bg: rgba(142,68,173,0.12); --h-eu: #8e44ad;
+    --h-asia-bg: rgba(230,126,34,0.12); --h-asia: #e67e22;
+    --h-multi-bg: rgba(192,57,43,0.12); --h-multi: #c0392b;
+    --h-us-h: rgba(41,98,255,0.25); --h-eu-h: rgba(142,68,173,0.25); --h-asia-h: rgba(230,126,34,0.25); --h-multi-h: rgba(192,57,43,0.25);
+    --t-us-bg: rgba(41,98,255,0.12); --t-us: #1a56db; --t-eu-bg: rgba(142,68,173,0.12); --t-eu: #7b3a9e; --t-asia-bg: rgba(230,126,34,0.12); --t-asia: #c76b16;
+    --fh: 'Playfair Display', serif; --fb: 'Source Serif 4', serif; --fm: 'Courier Prime', monospace;
+    --today: #c0392b; --grain: 0.02;
+  }
+  /* ===== MIDNIGHT ===== */
+  [data-theme="midnight"] {
+    --bg-primary: #0d0a1a; --bg-secondary: #150f2a; --bg-card: #1a1335; --bg-hover: #241a4a;
+    --accent: #b388ff; --accent-dim: #7c4dff; --accent-green: #69f0ae; --accent-red: #ff5252;
+    --text-primary: #e8def8; --text-secondary: #a094c0; --text-dim: #4a3f6b;
+    --border: #2a1f50; --border-light: #3d2e78; --glow: rgba(179,136,255,0.07);
+    --h-us-bg: rgba(68,138,255,0.2); --h-us: #448aff;
+    --h-eu-bg: rgba(234,128,252,0.2); --h-eu: #ea80fc;
+    --h-asia-bg: rgba(255,171,64,0.2); --h-asia: #ffab40;
+    --h-multi-bg: rgba(179,136,255,0.2); --h-multi: #b388ff;
+    --h-us-h: rgba(68,138,255,0.45); --h-eu-h: rgba(234,128,252,0.45); --h-asia-h: rgba(255,171,64,0.45); --h-multi-h: rgba(179,136,255,0.45);
+    --t-us-bg: rgba(68,138,255,0.2); --t-us: #82b1ff; --t-eu-bg: rgba(234,128,252,0.2); --t-eu: #f3b0ff; --t-asia-bg: rgba(255,171,64,0.2); --t-asia: #ffcc80;
+    --fh: 'DM Serif Display', serif; --fb: 'DM Sans', sans-serif; --fm: 'JetBrains Mono', monospace;
+    --today: #b388ff; --grain: 0.035;
+  }
+  /* ===== TERMINAL ===== */
+  [data-theme="terminal"] {
+    --bg-primary: #050505; --bg-secondary: #0a0a0a; --bg-card: #0f0f0f; --bg-hover: #1a1a1a;
+    --accent: #39ff14; --accent-dim: #2db80e; --accent-green: #39ff14; --accent-red: #ff3131;
+    --text-primary: #33ff33; --text-secondary: #1fa81f; --text-dim: #0f5c0f;
+    --border: #1a2e1a; --border-light: #2a4a2a; --glow: rgba(57,255,20,0.04);
+    --h-us-bg: rgba(0,200,255,0.15); --h-us: #00c8ff;
+    --h-eu-bg: rgba(255,100,255,0.15); --h-eu: #ff64ff;
+    --h-asia-bg: rgba(255,200,0,0.15); --h-asia: #ffc800;
+    --h-multi-bg: rgba(57,255,20,0.15); --h-multi: #39ff14;
+    --h-us-h: rgba(0,200,255,0.35); --h-eu-h: rgba(255,100,255,0.35); --h-asia-h: rgba(255,200,0,0.35); --h-multi-h: rgba(57,255,20,0.35);
+    --t-us-bg: rgba(0,200,255,0.15); --t-us: #00e5ff; --t-eu-bg: rgba(255,100,255,0.15); --t-eu: #ff80ff; --t-asia-bg: rgba(255,200,0,0.15); --t-asia: #ffe066;
+    --fh: 'JetBrains Mono', monospace; --fb: 'JetBrains Mono', monospace; --fm: 'JetBrains Mono', monospace;
+    --today: #39ff14; --grain: 0.06;
+  }
+  /* ===== SUNSET ===== */
+  [data-theme="sunset"] {
+    --bg-primary: #1a0a10; --bg-secondary: #261018; --bg-card: #2e1420; --bg-hover: #3d1a2c;
+    --accent: #ff6b81; --accent-dim: #cc4460; --accent-green: #a3e635; --accent-red: #ff4757;
+    --text-primary: #ffe4e8; --text-secondary: #c08090; --text-dim: #5c3040;
+    --border: #3e1828; --border-light: #5c2840; --glow: rgba(255,107,129,0.06);
+    --h-us-bg: rgba(100,180,255,0.18); --h-us: #64b4ff;
+    --h-eu-bg: rgba(200,140,255,0.18); --h-eu: #c88cff;
+    --h-asia-bg: rgba(255,180,80,0.18); --h-asia: #ffb450;
+    --h-multi-bg: rgba(255,107,129,0.18); --h-multi: #ff6b81;
+    --h-us-h: rgba(100,180,255,0.4); --h-eu-h: rgba(200,140,255,0.4); --h-asia-h: rgba(255,180,80,0.4); --h-multi-h: rgba(255,107,129,0.4);
+    --t-us-bg: rgba(100,180,255,0.18); --t-us: #90c8ff; --t-eu-bg: rgba(200,140,255,0.18); --t-eu: #dab8ff; --t-asia-bg: rgba(255,180,80,0.18); --t-asia: #ffd0a0;
+    --fh: 'Playfair Display', serif; --fb: 'DM Sans', sans-serif; --fm: 'JetBrains Mono', monospace;
+    --today: #ff6b81; --grain: 0.03;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--fb);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.5s, color 0.4s;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: var(--grain);
+  }
+  [data-theme="terminal"] body::before {
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(57,255,20,0.015) 2px, rgba(57,255,20,0.015) 4px);
+    opacity: 1;
+  }
+  body::after {
+    content: ''; position: fixed; top: -200px; right: -200px; width: 600px; height: 600px;
+    border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+    pointer-events: none; z-index: 0; transition: background 0.5s;
+  }
+  [data-theme="midnight"] body::after { width: 800px; height: 800px; }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; position: relative; z-index: 1; }
+
+  /* ===== THEME SWITCHER ===== */
+  .theme-switcher { position: fixed; top: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; }
+
+  .theme-toggle-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 2px solid var(--border-light); background: var(--bg-card); color: var(--accent);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 2;
+  }
+  .theme-toggle-btn:hover {
+    transform: scale(1.1); border-color: var(--accent);
+    box-shadow: 0 4px 25px rgba(0,0,0,0.4), 0 0 20px var(--glow);
+  }
+
+  .theme-dropdown {
+    position: absolute; top: 54px; right: 0;
+    background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 14px;
+    padding: 8px; min-width: 230px; box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1;
+  }
+  .theme-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+  [data-theme="terminal"] .theme-dropdown { border-radius: 2px; border-style: dashed; }
+
+  .theme-option {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 10px; cursor: pointer;
+    transition: all 0.15s; border: none; background: none; width: 100%; text-align: left;
+    font-family: var(--fb); color: var(--text-primary);
+  }
+  [data-theme="terminal"] .theme-option { border-radius: 2px; }
+  .theme-option:hover { background: var(--bg-hover); }
+  .theme-option.active { background: var(--bg-hover); box-shadow: inset 3px 0 0 var(--accent); }
+
+  .theme-swatch {
+    width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+    position: relative; overflow: hidden; border: 1px solid rgba(128,128,128,0.2);
+  }
+  .theme-swatch::after { content: ''; position: absolute; bottom: 0; right: 0; width: 50%; height: 50%; }
+  .sw-cyber { background: #0a0e17; } .sw-cyber::after { background: #00e5ff; }
+  .sw-paper { background: #faf5ee; } .sw-paper::after { background: #c0392b; }
+  .sw-midnight { background: #0d0a1a; } .sw-midnight::after { background: #b388ff; }
+  .sw-terminal { background: #050505; } .sw-terminal::after { background: #39ff14; }
+  .sw-sunset { background: #1a0a10; } .sw-sunset::after { background: #ff6b81; }
+
+  .t-name { font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .t-desc { font-size: 10px; color: var(--text-dim); margin-top: 1px; }
+
+  /* ===== HEADER ===== */
+  header { text-align: center; margin-bottom: 40px; }
+  header::after {
+    content: ''; display: block; width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 20px auto 0; transition: background 0.4s;
+  }
+  .ticker-bar {
+    display: flex; justify-content: center; gap: 24px; margin-bottom: 20px;
+    font-family: var(--fm); font-size: 11px; letter-spacing: 0.5px; opacity: 0.6; flex-wrap: wrap;
+  }
+  .ticker-item { display: flex; gap: 6px; align-items: center; }
+  .ticker-item .up { color: var(--accent-green); }
+  .ticker-item .down { color: var(--accent-red); }
+
+  h1 {
+    font-family: var(--fh); font-size: clamp(28px, 5vw, 52px); font-weight: 400; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  [data-theme="terminal"] h1 { letter-spacing: -1px; font-weight: 700; text-transform: uppercase; font-size: clamp(22px, 4vw, 42px); }
+
+  .subtitle {
+    font-size: 14px; color: var(--text-secondary); margin-top: 8px;
+    font-weight: 300; letter-spacing: 3px; text-transform: uppercase;
+  }
+  [data-theme="terminal"] .subtitle { letter-spacing: 5px; font-size: 12px; }
+  [data-theme="terminal"] .subtitle::before { content: '> '; }
+
+  /* ===== LEGEND ===== */
+  .legend-bar {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 30px;
+    padding: 14px 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px;
+    transition: all 0.4s;
+  }
+  [data-theme="terminal"] .legend-bar { border-radius: 2px; border-style: dashed; }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary);
+    cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: all 0.2s;
+  }
+  .legend-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .legend-item.active { background: var(--bg-hover); color: var(--text-primary); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; transition: background 0.4s; }
+  .dot-us { background: var(--h-us); }
+  .dot-eu { background: var(--h-eu); }
+  .dot-asia { background: var(--h-asia); }
+  .dot-multi { background: var(--h-multi); box-shadow: 0 0 6px var(--glow); }
+
+  /* ===== STATS ===== */
+  .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 30px; }
+  .stat-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; text-align: center; transition: all 0.4s;
+  }
+  [data-theme="terminal"] .stat-card { border-radius: 2px; border-style: dashed; }
+  .stat-value { font-family: var(--fh); font-size: 28px; color: var(--accent); transition: color 0.4s; }
+  [data-theme="terminal"] .stat-value { font-size: 24px; }
+  .stat-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px; }
+
+  /* ===== CALENDAR ===== */
+  .calendar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
+  .month-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  [data-theme="terminal"] .month-card { border-radius: 2px; border-style: dashed; }
+  .month-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .month-card:hover::before { opacity: 1; }
+  .month-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+
+  .month-name {
+    font-family: var(--fh); font-size: 20px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  [data-theme="terminal"] .month-name { text-transform: uppercase; font-size: 16px; }
+  .month-name span { font-family: var(--fm); font-size: 11px; color: var(--text-dim); }
+
+  .day-headers { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 6px; }
+  .day-header { text-align: center; font-size: 10px; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; padding: 4px 0; }
+  .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+
+  .day-cell {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; border-radius: 8px; position: relative; cursor: default;
+    color: var(--text-secondary); transition: all 0.15s;
+  }
+  [data-theme="terminal"] .day-cell { border-radius: 1px; font-family: var(--fm); font-size: 12px; }
+  .day-cell.today { color: var(--text-primary); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--today); }
+  .day-cell.weekend { color: var(--text-dim); }
+  .day-cell.holiday { cursor: pointer; font-weight: 600; color: #fff; }
+  [data-theme="paper"] .day-cell.holiday { color: var(--text-primary); font-weight: 700; }
+  .day-cell.holiday::after { content: ''; position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; }
+
+  .day-cell.holiday-us { background: var(--h-us-bg); }
+  .day-cell.holiday-us::after { background: var(--h-us); }
+  .day-cell.holiday-eu { background: var(--h-eu-bg); }
+  .day-cell.holiday-eu::after { background: var(--h-eu); }
+  .day-cell.holiday-asia { background: var(--h-asia-bg); }
+  .day-cell.holiday-asia::after { background: var(--h-asia); }
+  .day-cell.holiday-multi { background: var(--h-multi-bg); }
+  .day-cell.holiday-multi::after { background: var(--h-multi); }
+
+  .day-cell.holiday:hover { transform: scale(1.2); z-index: 10; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+  .day-cell.holiday-us:hover { background: var(--h-us-h); }
+  .day-cell.holiday-eu:hover { background: var(--h-eu-h); }
+  .day-cell.holiday-asia:hover { background: var(--h-asia-h); }
+  .day-cell.holiday-multi:hover { background: var(--h-multi-h); }
+
+  /* ===== TOOLTIP ===== */
+  .tooltip {
+    display: none; position: fixed; z-index: 1000;
+    background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: 10px;
+    padding: 12px 16px; max-width: 280px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); pointer-events: none;
+  }
+  [data-theme="terminal"] .tooltip { border-radius: 2px; border-style: dashed; }
+  .tooltip.visible { display: block; }
+  .tooltip-date { font-family: var(--fm); font-size: 10px; color: var(--accent); margin-bottom: 6px; letter-spacing: 1px; }
+  .tooltip-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .tooltip-markets { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
+  .tooltip-markets .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; margin: 1px 2px; }
+  [data-theme="terminal"] .tooltip-markets .tag { border-radius: 0; }
+  .tag-us { background: var(--t-us-bg); color: var(--t-us); }
+  .tag-eu { background: var(--t-eu-bg); color: var(--t-eu); }
+  .tag-asia { background: var(--t-asia-bg); color: var(--t-asia); }
+
+  /* ===== HOLIDAYS LIST ===== */
+  .holidays-list { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .holiday-entry { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 12px; color: var(--text-secondary); }
+  .holiday-entry .h-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .holiday-entry .h-date { font-family: var(--fm); font-size: 11px; color: var(--text-dim); min-width: 42px; }
+
+  footer {
+    text-align: center; margin-top: 40px; padding: 20px;
+    border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); letter-spacing: 0.5px;
+  }
+
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .month-card { animation: fadeInUp 0.5s ease forwards; opacity: 0; }
+
+  @media (max-width: 600px) {
+    .container { padding: 16px 10px; }
+    .calendar-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .day-cell { font-size: 11px; }
+    .theme-switcher { top: 12px; right: 12px; }
+    .theme-toggle-btn { width: 38px; height: 38px; font-size: 16px; }
+    .theme-dropdown { min-width: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="theme-switcher">
+  <button class="theme-toggle-btn" id="themeBtn" title="Changer de thème">◐</button>
+  <div class="theme-dropdown" id="themeDropdown">
+    <button class="theme-option active" data-theme="cyber">
+      <div class="theme-swatch sw-cyber"></div>
+      <div><div class="t-name">Cyber</div><div class="t-desc">Sombre bleu-cyan</div></div>
+    </button>
+    <button class="theme-option" data-theme="paper">
+      <div class="theme-swatch sw-paper"></div>
+      <div><div class="t-name">Paper</div><div class="t-desc">Claire, tons crème et rouge</div></div>
+    </button>
+    <button class="theme-option" data-theme="midnight">
+      <div class="theme-swatch sw-midnight"></div>
+      <div><div class="t-name">Midnight</div><div class="t-desc">Violet profond, cosmique</div></div>
+    </button>
+    <button class="theme-option" data-theme="terminal">
+      <div class="theme-swatch sw-terminal"></div>
+      <div><div class="t-name">Terminal</div><div class="t-desc">Vert phosphore sur noir</div></div>
+    </button>
+    <button class="theme-option" data-theme="sunset">
+      <div class="theme-swatch sw-sunset"></div>
+      <div><div class="t-name">Sunset</div><div class="t-desc">Rose bordeaux chaud</div></div>
+    </button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="ticker-bar">
+      <div class="ticker-item">NYSE <span class="up">●</span></div>
+      <div class="ticker-item">EURONEXT <span class="up">●</span></div>
+      <div class="ticker-item">LSE <span class="up">●</span></div>
+      <div class="ticker-item">TSE <span class="down">●</span></div>
+      <div class="ticker-item">HKEX <span class="up">●</span></div>
+      <div class="ticker-item">SSE <span class="down">●</span></div>
+    </div>
+    <h1>Jours Fériés Boursiers 2026</h1>
+    <div class="subtitle">Calendrier Mondial des Fermetures de Marchés</div>
+  </header>
+
+  <div class="stats-bar" id="stats-bar"></div>
+
+  <div class="legend-bar">
+    <div class="legend-item active" data-filter="all"><div class="legend-dot" style="background:var(--text-secondary)"></div> Tous</div>
+    <div class="legend-item" data-filter="us"><div class="legend-dot dot-us"></div> Amériques</div>
+    <div class="legend-item" data-filter="eu"><div class="legend-dot dot-eu"></div> Europe</div>
+    <div class="legend-item" data-filter="asia"><div class="legend-dot dot-asia"></div> Asie-Pacifique</div>
+    <div class="legend-item" data-filter="multi"><div class="legend-dot dot-multi"></div> Multi-marchés</div>
+  </div>
+
+  <div class="calendar-grid" id="calendar-grid"></div>
+
+  <div class="tooltip" id="tooltip">
+    <div class="tooltip-date" id="tooltip-date"></div>
+    <div class="tooltip-name" id="tooltip-name"></div>
+    <div class="tooltip-markets" id="tooltip-markets"></div>
+  </div>
+</div>
+
+<footer>Calendrier Boursier Mondial 2026 — Données indicatives, consulter chaque bourse pour confirmation.</footer>
+
+<script>
+/* ===== THEME SWITCHER ===== */
+const themeBtn = document.getElementById('themeBtn');
+const themeDropdown = document.getElementById('themeDropdown');
+let ddOpen = false;
+themeBtn.addEventListener('click', e => { e.stopPropagation(); ddOpen = !ddOpen; themeDropdown.classList.toggle('open', ddOpen); });
+document.addEventListener('click', e => { if (!themeDropdown.contains(e.target) && e.target !== themeBtn) { ddOpen = false; themeDropdown.classList.remove('open'); }});
+document.querySelectorAll('.theme-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.documentElement.setAttribute('data-theme', opt.dataset.theme);
+    document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    ddOpen = false; themeDropdown.classList.remove('open');
+    renderCalendar();
+  });
+});
+
+/* ===== DATA ===== */
+const HOLIDAYS = [
+  { date:'2026-01-01', name:'Jour de l\'An', regions:['us','eu','asia'], markets:['NYSE','NASDAQ','TSX','LSE','Euronext','XETRA','TSE','HKEX','SSE','ASX'] },
+  { date:'2026-01-02', name:'Jour de l\'An (suite)', regions:['asia'], markets:['TSE','SSE'] },
+  { date:'2026-01-05', name:'Nouvel An Chinois (veille)', regions:['asia'], markets:['SSE'] },
+  { date:'2026-01-19', name:'Martin Luther King Jr. Day', regions:['us'], markets:['NYSE','NASDAQ'] },
+  { date:'2026-01-26', name:'Australia Day', regions:['asia'], markets:['ASX'] },
+  { date:'2026-02-11', name:'Jour de la Fondation', regions:['asia'], markets:['TSE'] },
+  { date:'2026-02-16', name:'Presidents\' Day', regions:['us'], markets:['NYSE','NASDAQ'] },
+  { date:'2026-02-17', name:'Nouvel An Chinois', regions:['asia'], markets:['SSE','HKEX'] },
+  { date:'2026-02-18', name:'Nouvel An Chinois (2e jour)', regions:['asia'], markets:['SSE','HKEX'] },
+  { date:'2026-02-19', name:'Nouvel An Chinois (3e jour)', regions:['asia'], markets:['SSE','HKEX'] },
+  { date:'2026-02-20', name:'Nouvel An Chinois (4e jour)', regions:['asia'], markets:['SSE'] },
+  { date:'2026-02-23', name:'Anniversaire de l\'Empereur', regions:['asia'], markets:['TSE'] },
+  { date:'2026-03-20', name:'Équinoxe de printemps', regions:['asia'], markets:['TSE'] },
+  { date:'2026-04-03', name:'Vendredi Saint', regions:['us','eu','asia'], markets:['NYSE','NASDAQ','TSX','LSE','Euronext','XETRA','ASX'] },
+  { date:'2026-04-06', name:'Lundi de Pâques', regions:['eu','asia'], markets:['LSE','Euronext','XETRA','ASX','HKEX'] },
+  { date:'2026-04-29', name:'Jour de Shōwa', regions:['asia'], markets:['TSE'] },
+  { date:'2026-05-01', name:'Fête du Travail', regions:['eu','asia'], markets:['Euronext','XETRA','SSE','HKEX'] },
+  { date:'2026-05-04', name:'Jour du Verdure', regions:['asia'], markets:['TSE'] },
+  { date:'2026-05-05', name:'Jour des Enfants / Early May BH', regions:['eu','asia'], markets:['LSE','TSE'] },
+  { date:'2026-05-18', name:'Victoria Day', regions:['us'], markets:['TSX'] },
+  { date:'2026-05-25', name:'Memorial Day', regions:['us'], markets:['NYSE','NASDAQ'] },
+  { date:'2026-05-25', name:'Spring Bank Holiday', regions:['eu'], markets:['LSE'] },
+  { date:'2026-06-01', name:'Fête nationale (Madaraka)', regions:['asia'], markets:[] },
+  { date:'2026-06-08', name:'Queen\'s Birthday', regions:['asia'], markets:['ASX'] },
+  { date:'2026-06-19', name:'Juneteenth', regions:['us'], markets:['NYSE','NASDAQ'] },
+  { date:'2026-06-25', name:'Fête du Bateau-Dragon', regions:['asia'], markets:['SSE','HKEX'] },
+  { date:'2026-07-01', name:'Fête du Canada', regions:['us'], markets:['TSX'] },
+  { date:'2026-07-03', name:'Indépendance USA (anticipé)', regions:['us'], markets:['NYSE','NASDAQ'] },
+  { date:'2026-07-20', name:'Jour de la Mer', regions:['asia'], markets:['TSE'] },
+  { date:'2026-08-10', name:'Jour de la Montagne', regions:['asia'], markets:['TSE'] },
+  { date:'2026-08-31', name:'Summer Bank Holiday', regions:['eu'], markets:['LSE'] },
+  { date:'2026-09-07', name:'Labor Day', regions:['us'], markets:['NYSE','NASDAQ','TSX'] },
+  { date:'2026-09-21', name:'Respect pour les Aînés', regions:['asia'], markets:['TSE'] },
+  { date:'2026-09-22', name:'Équinoxe d\'automne', regions:['asia'], markets:['TSE'] },
+  { date:'2026-10-01', name:'Fête nationale chinoise', regions:['asia'], markets:['SSE'] },
+  { date:'2026-10-02', name:'Fête nationale chinoise (2)', regions:['asia'], markets:['SSE'] },
+  { date:'2026-10-05', name:'Fête nationale chinoise (5)', regions:['asia'], markets:['SSE'] },
+  { date:'2026-10-12', name:'Columbus Day / Thanksgiving CA', regions:['us'], markets:['TSX'] },
+  { date:'2026-10-19', name:'Chung Yeung Festival', regions:['asia'], markets:['HKEX'] },
+  { date:'2026-11-03', name:'Jour de la Culture', regions:['asia'], markets:['TSE'] },
+  { date:'2026-11-11', name:'Veterans Day / Remembrance', regions:['us','eu'], markets:['NYSE','TSX'] },
+  { date:'2026-11-23', name:'Fête du Travail (Action de grâce JP)', regions:['asia'], markets:['TSE'] },
+  { date:'2026-11-26', name:'Thanksgiving', regions:['us'], markets:['NYSE','NASDAQ'] },
+  { date:'2026-12-24', name:'Veille de Noël (anticipée)', regions:['us','eu'], markets:['NYSE','NASDAQ','Euronext','XETRA'] },
+  { date:'2026-12-25', name:'Noël', regions:['us','eu','asia'], markets:['NYSE','NASDAQ','TSX','LSE','Euronext','XETRA','HKEX','ASX'] },
+  { date:'2026-12-26', name:'Boxing Day / Saint-Étienne', regions:['eu','asia'], markets:['LSE','Euronext','ASX','HKEX'] },
+  { date:'2026-12-28', name:'Boxing Day (report)', regions:['eu'], markets:['LSE'] },
+  { date:'2026-12-31', name:'Réveillon du Nouvel An', regions:['asia','eu'], markets:['TSE','SSE','Euronext','XETRA'] },
+];
+
+const MN = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const DH = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+let currentFilter = 'all';
+
+function filtered() { return currentFilter === 'all' ? HOLIDAYS : HOLIDAYS.filter(h => h.regions.includes(currentFilter)); }
+
+function hmap(hols) { const m={}; hols.forEach(h => { if(!m[h.date]) m[h.date]=[]; m[h.date].push(h); }); return m; }
+
+function renderStats() {
+  const f = filtered(), u = [...new Set(f.map(h=>h.date))];
+  document.getElementById('stats-bar').innerHTML = `
+    <div class="stat-card"><div class="stat-value">${u.length}</div><div class="stat-label">Jours de fermeture</div></div>
+    <div class="stat-card"><div class="stat-value">${f.filter(h=>h.regions.includes('us')).length}</div><div class="stat-label">Amériques</div></div>
+    <div class="stat-card"><div class="stat-value">${f.filter(h=>h.regions.includes('eu')).length}</div><div class="stat-label">Europe</div></div>
+    <div class="stat-card"><div class="stat-value">${f.filter(h=>h.regions.includes('asia')).length}</div><div class="stat-label">Asie-Pacifique</div></div>`;
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendar-grid'); grid.innerHTML = '';
+  const hols = filtered(), hm = hmap(hols), today = new Date();
+
+  for (let mo = 0; mo < 12; mo++) {
+    const card = document.createElement('div'); card.className = 'month-card';
+    card.style.animationDelay = `${mo*0.05}s`;
+    const fd = new Date(2026,mo,1), sd = (fd.getDay()+6)%7, dim = new Date(2026,mo+1,0).getDate();
+    const mh = hols.filter(h => new Date(h.date).getMonth() === mo);
+
+    let html = `<div class="month-name">${MN[mo]} <span>${mh.length} férié${mh.length>1?'s':''}</span></div>`;
+    html += '<div class="day-headers">'; DH.forEach(d => html += `<div class="day-header">${d}</div>`); html += '</div><div class="days-grid">';
+    for (let i=0;i<sd;i++) html += '<div class="day-cell"></div>';
+
+    for (let day=1; day<=dim; day++) {
+      const ds = `2026-${String(mo+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+      const dow = (sd+day-1)%7, we = dow>=5;
+      const it = today.getFullYear()===2026 && today.getMonth()===mo && today.getDate()===day;
+      const dh = hm[ds]; let cl = ['day-cell'];
+      if (we) cl.push('weekend'); if (it) cl.push('today');
+      if (dh && dh.length) {
+        cl.push('holiday');
+        const ar = [...new Set(dh.flatMap(h=>h.regions))];
+        if (ar.length>1) cl.push('holiday-multi');
+        else if (ar.includes('us')) cl.push('holiday-us');
+        else if (ar.includes('eu')) cl.push('holiday-eu');
+        else if (ar.includes('asia')) cl.push('holiday-asia');
+        else cl.push('holiday-multi');
+        html += `<div class="${cl.join(' ')}" data-date="${ds}">${day}</div>`;
+      } else { html += `<div class="${cl.join(' ')}">${day}</div>`; }
+    }
+    html += '</div>';
+
+    if (mh.length) {
+      html += '<div class="holidays-list">'; const seen = new Set();
+      mh.forEach(h => {
+        const k = h.date+h.name; if(seen.has(k)) return; seen.add(k);
+        const d = new Date(h.date), dn = d.getDate();
+        const ar = [...new Set(hols.filter(x=>x.date===h.date).flatMap(x=>x.regions))];
+        let dc = 'var(--h-multi)';
+        if(ar.length===1){ if(ar[0]==='us') dc='var(--h-us)'; else if(ar[0]==='eu') dc='var(--h-eu)'; else if(ar[0]==='asia') dc='var(--h-asia)'; }
+        html += `<div class="holiday-entry"><div class="h-dot" style="background:${dc}"></div><span class="h-date">${String(dn).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}</span>${h.name}</div>`;
+      });
+      html += '</div>';
+    }
+    card.innerHTML = html; grid.appendChild(card);
+  }
+}
+
+/* Tooltip */
+const tooltip = document.getElementById('tooltip');
+document.addEventListener('mouseover', e => {
+  const c = e.target.closest('.day-cell.holiday');
+  if (!c) { tooltip.classList.remove('visible'); return; }
+  const ds = c.dataset.date; if (!ds) return;
+  const hs = filtered().filter(h => h.date === ds); if (!hs.length) return;
+  const d = new Date(ds);
+  document.getElementById('tooltip-date').textContent = d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  document.getElementById('tooltip-name').textContent = hs.map(h=>h.name).filter((v,i,a)=>a.indexOf(v)===i).join(' / ');
+  const am = [...new Set(hs.flatMap(h=>h.markets))];
+  let mh = 'Marchés fermés : ';
+  am.forEach(m => { let tc='tag-us'; if(['LSE','Euronext','XETRA'].includes(m)) tc='tag-eu'; if(['TSE','HKEX','SSE','ASX'].includes(m)) tc='tag-asia'; mh += `<span class="tag ${tc}">${m}</span>`; });
+  document.getElementById('tooltip-markets').innerHTML = mh;
+  const r = c.getBoundingClientRect();
+  let l = r.right+10, t = r.top-10;
+  if(l+280>window.innerWidth) l = r.left-290;
+  if(t+100>window.innerHeight) t = window.innerHeight-110;
+  if(t<10) t=10;
+  tooltip.style.left = l+'px'; tooltip.style.top = t+'px'; tooltip.classList.add('visible');
+});
+document.addEventListener('mouseout', e => { if(!e.target.closest('.day-cell.holiday')) tooltip.classList.remove('visible'); });
+
+/* Region filters */
+document.querySelectorAll('.legend-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.legend-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active'); currentFilter = item.dataset.filter;
+    renderCalendar(); renderStats();
+  });
+});
+
+renderStats(); renderCalendar();
+</script>
+</body>
+</html>
